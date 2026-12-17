@@ -42,6 +42,12 @@ jobs:
           DB_USER: postgres
           DB_PASSWORD: root
           DB_DDL: update
+          # Valores dummy solo para que el contexto de Spring arranque en CI.
+          # Los secretos reales viven en Render y NUNCA se suben al repositorio.
+          JWT_SECRET: ci-secret-solo-para-tests-no-es-real-1234567890
+          CLOUDINARY_CLOUD_NAME: ci-cloud-name
+          CLOUDINARY_API_KEY: ci-api-key
+          CLOUDINARY_API_SECRET: ci-api-secret
         run: ./mvnw --batch-mode verify
 
       - name: Construir imagen Docker
