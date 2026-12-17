@@ -154,17 +154,27 @@ CREATE DATABASE portafolio_db;
 
 3. **Configura las variables de entorno**
 
-La aplicacion lee estas variables del entorno. Si no estan definidas, usa los valores por defecto para localhost que estan en `application.properties`.
+La aplicacion lee las credenciales desde variables de entorno (nunca estan hardcodeadas en el codigo). En local, lo mas comodo es usar un archivo `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Luego abre `.env` y rellena tus valores reales. Este archivo esta en `.gitignore`, asi que jamas se sube a GitHub.
 
 ```
 DB_URL=jdbc:postgresql://localhost:5432/portafolio_db
 DB_USER=postgres
 DB_PASSWORD=tu_contraseña
+DB_DDL=update
 JWT_SECRET=tu_clave_secreta_de_256_bits
+JWT_EXPIRATION=86400000
 CLOUDINARY_CLOUD_NAME=tu_cloud_name
 CLOUDINARY_API_KEY=tu_api_key
 CLOUDINARY_API_SECRET=tu_api_secret
 ```
+
+> **Nota:** `JWT_SECRET` debe tener al menos 32 caracteres (256 bits) porque el token se firma con HS256. Si olvidas crearlo, la aplicacion falla al arrancar con un mensaje indicando la variable que falta. Eso es intencional (fail-fast): es mejor detenerse que arrancar con una clave debil.
 
 4. **Ejecuta la aplicacion**
 
@@ -249,6 +259,7 @@ Los errores del servidor se registran internamente con la traza completa. El cli
 - **Limite de peticiones**: Cada direccion IP recibe 10 peticiones por minuto. Si lo excede, recibe un 429 por el resto del minuto.
 - **CORS**: Solo los origenes configurados pueden llamar a la API. Se configura mediante la variable de entorno `ALLOWED_ORIGIN`.
 - **Mensajes de error genericos**: Los intentos de inicio de sesion fallidos dicen "Credenciales incorrectas" sin importar si el email existe o no. Esto evita que atacantes descubran correos validos.
+- **Secretos fuera del codigo**: Las credenciales de Cloudinary, la clave JWT y las contrasenas nunca estan hardcodeadas. Se leen de variables de entorno (`.env` en local, variables de Render en produccion) mediante `@Value`. El archivo `.env` esta en `.gitignore` y solo se sube un `.env.example` de plantilla sin secretos reales.
 - **Control de DDL**: En produccion, la variable `DB_DDL` se configura como `validate` o `none` para que Hibernate nunca modifique el esquema de la base de datos por accidente.
 
 ## Que agregaria despues
