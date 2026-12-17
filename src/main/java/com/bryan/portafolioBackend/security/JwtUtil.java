@@ -2,18 +2,26 @@ package com.bryan.portafolioBackend.security;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import javax.crypto.spec.SecretKeySpec;
 import java.util.Date;
 
 @Component
 public class JwtUtil {
 
-    private final String SECRET_KEY_STRING = "MiSecretoSupaLargoParaElPortafolioDeBryan2026!@#";
-    private final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(SECRET_KEY_STRING.getBytes());
-    private final long EXPIRATION_TIME = 86400000; // 1 día
+    private final SecretKey SECRET_KEY;
+    private final long EXPIRATION_TIME;
+
+    // El secreto NO va hardcodeado. Se inyecta desde la variable de entorno JWT_SECRET.
+    // Si no está definida, la aplicación falla al arrancar (fail-fast) en lugar de
+    // usar una clave débil que cualquiera podría conocer.
+    public JwtUtil(@Value("${jwt.secret}") String secretKey,
+                   @Value("${jwt.expiration:86400000}") long expirationTime) {
+        this.SECRET_KEY = Keys.hmacShaKeyFor(secretKey.getBytes());
+        this.EXPIRATION_TIME = expirationTime; // por defecto 1 día
+    }
 
     // 1. Crear el token (lo que ya tenías)
     public String generateToken(String email) {
