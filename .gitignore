@@ -36,3 +36,7 @@ build/
 .env
 .env.local
 .env.*.local
+
+# Registros de fallos de Java
+replay_pid*.log
+hs_err_pid*.log
