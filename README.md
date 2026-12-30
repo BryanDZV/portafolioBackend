@@ -170,7 +170,6 @@ JWT_SECRET=una_clave_larga_y_aleatoria_de_32_caracteres_o_mas
 DB_URL=jdbc:postgresql://localhost:5432/portafolio_db
 DB_USER=postgres
 DB_PASSWORD=tu_contraseña
-DB_DDL=update
 JWT_SECRET=tu_clave_secreta_de_256_bits
 JWT_EXPIRATION=86400000
 CLOUDINARY_CLOUD_NAME=tu_cloud_name
@@ -264,7 +263,8 @@ Los errores del servidor se registran internamente con la traza completa. El cli
 - **CORS**: Solo los origenes configurados pueden llamar a la API. Se configura mediante la variable de entorno `ALLOWED_ORIGIN`.
 - **Mensajes de error genericos**: Los intentos de inicio de sesion fallidos dicen "Credenciales incorrectas" sin importar si el email existe o no. Esto evita que atacantes descubran correos validos.
 - **Secretos fuera del codigo**: Las credenciales de Cloudinary, la clave JWT y las contrasenas nunca estan hardcodeadas. Se leen de variables de entorno (`.env` en local, variables de Render en produccion) mediante `@Value`. El archivo `.env` esta en `.gitignore` y solo se sube un `.env.example` de plantilla sin secretos reales.
-- **Control de DDL**: En produccion, la variable `DB_DDL` se configura como `validate` o `none` para que Hibernate nunca modifique el esquema de la base de datos por accidente.
+- **Migraciones con Flyway**: Los cambios del esquema son scripts SQL versionados en `src/main/resources/db/migration`. Hibernate usa `validate`, así que comprueba las tablas pero nunca las modifica.
+- **Validacion de entradas**: Todos los DTOs usan anotaciones de validacion (`@NotBlank`, `@Size`, `@Pattern`) para asegurar que los datos que llegan cumplen con las reglas antes de tocar la base de datos.
 
 ## Que agregaria despues
 
