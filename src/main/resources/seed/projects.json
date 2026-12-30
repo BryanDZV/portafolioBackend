@@ -1,0 +1,164 @@
+[
+  {
+    "title": "Portal Médico",
+    "description": "Portal médico moderno para la gestión de pacientes, citas, historias clínicas y operación interna.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1786991484/fftqkrtn0ijp9xuntogi.jpg",
+    "liveUrl": "https://medical-portal-orcin-ten.vercel.app/",
+    "githubUrl": "https://github.com/BryanDZV/medical-portal",
+    "techStack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Zustand",
+      "TanStack Query",
+      "NextAuth",
+      "Tailwind CSS"
+    ],
+    "category": "FRONTEND"
+  },
+  {
+    "title": "Next Commerce",
+    "description": "E-commerce con panel de analíticas, sincronización de datos, filtros de búsqueda y rendimiento optimizado (LCP y TBT).",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1786995963/qtkxubg8dxuqvrjihj8u.jpg",
+    "liveUrl": "https://ecommerce-analytics-storefront-next.vercel.app/",
+    "githubUrl": "https://github.com/BryanDZV/ecommerce-analytics-storefront-next",
+    "techStack": [
+      "Next.js",
+      "React 19",
+      "Zustand",
+      "TanStack Query",
+      "Jest/RTL"
+    ],
+    "category": "FRONTEND"
+  },
+  {
+    "title": "Protectora API — BFF",
+    "description": "API REST Backend for Frontend para una aplicación de adopción de animales. Obtiene el catálogo y las imágenes desde RescueGroups, y gestiona usuarios, favoritos y solicitudes de adopción en MongoDB. Incluye autenticación mediante JWT en cookies httpOnly y documentación interactiva con Swagger/OpenAPI.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1791193173/wtibjortzbqhgnac0nem.png",
+    "liveUrl": "https://servidor-protectora-bice.vercel.app/api-docs/",
+    "githubUrl": "https://github.com/BryanDZV/servidor_protectora",
+    "techStack": [
+      "Node.js 24",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "RescueGroups API v2",
+      "JWT",
+      "cookies httpOnly",
+      "bcryptjs",
+      "Swagger/OpenAPI",
+      "Vercel"
+    ],
+    "category": "BACKEND"
+  },
+  {
+    "title": "Portafolio Backend",
+    "description": "API RESTful desarrollada en Java 21 con Spring Boot para gestionar el contenido dinámico de mi portafolio. Cuenta con arquitectura de 3 capas, patrón DTO, integración con Cloudinary para la gestión de medios y persistencia en PostgreSQL (Aiven). Dockerizada con multi-stage builds y desplegada automáticamente mediante pipelines CI/CD de GitHub Actions.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1785782115/kk1j6mnpzbesfarqklnz.jpg",
+    "liveUrl": "https://portafolio-backend-120c.onrender.com/swagger-ui.html",
+    "githubUrl": "https://github.com/BryanDZV/portafolioBackend",
+    "techStack": [
+      "Java 21",
+      "Spring Boot 3",
+      "Spring Security (JWT)",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+      "Render",
+      "Cloudinary",
+      "Swagger / OpenAPI 3"
+    ],
+    "category": "BACKEND"
+  },
+  {
+    "title": "Alexandria (Cross-Media Social Catalog - TFG)",
+    "description": "Proyecto en equipo de 3 personas que reúne en una sola web y con una sola cuenta contenido multimedia variado, con listas, favoritos, recomendaciones y chat en tiempo real. Usa renderizado SSR con Astro y cuida el SEO y la accesibilidad. Mi parte: diseño del frontend e integración con la API.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1784829494/nyx9y8ncchcood4qxdki.jpg",
+    "liveUrl": "https://finaldegreeprojectdev.vercel.app",
+    "githubUrl": "https://github.com/altrax18/Final-Degree-Project",
+    "techStack": [
+      "Astro",
+      "React",
+      "Tailwind CSS",
+      "APIs",
+      "Bun",
+      "ElysiaJS",
+      "PostgreSQL"
+    ],
+    "category": "FULLSTACK"
+  },
+  {
+    "title": "SoundHub",
+    "description": "Aplicación desarrollada en equipo para escuchar música, crear listas y guardar favoritos. Incluye perfiles, rutas protegidas con JWT, persistencia de datos y conexión a una API para obtener las canciones.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1784725285/ikotuk4gwi5pu7ebdepl.jpg",
+    "liveUrl": "https://soundhub-nu.vercel.app/",
+    "githubUrl": "https://github.com/wvrnnier/soundhub_",
+    "techStack": [
+      "Angular v20 SSR",
+      "PostgreSQL",
+      "Vercel Blob",
+      "JWT",
+      "API REST",
+      "Cloudinary"
+    ],
+    "category": "FULLSTACK"
+  },
+  {
+    "title": "Protectora Animal",
+    "description": "Aplicación de adopción de animales. El frontend Angular consume un BFF propio: el catálogo procede de RescueGroups y los usuarios, favoritos y solicitudes se gestionan en MongoDB. La API cuenta con Swagger/OpenAPI y autenticación mediante cookies httpOnly.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1786999594/qsgdyiofxhqohej8gor2.png",
+    "liveUrl": "https://protectora-orcin.vercel.app/portada",
+    "githubUrl": "https://github.com/BryanDZV/Protectora",
+    "techStack": [
+      "Angular 21",
+      "Node.js 24",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "RescueGroups API v2",
+      "JWT",
+      "cookies httpOnly",
+      "ngx-translate",
+      "Swagger/OpenAPI",
+      "Vercel"
+    ],
+    "category": "FULLSTACK"
+  },
+  {
+    "title": "Gestor Financiero",
+    "description": "Aplicación para gestionar finanzas personales con control de ingresos, gastos, presupuestos y seguimiento visual de movimientos.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1786999329/pj3byzhv9bbi59xdfogm.png",
+    "liveUrl": "https://gestor-financiero-remix.vercel.app/",
+    "githubUrl": "https://github.com/BryanDZV/Gestor_Financiero_Remix",
+    "techStack": [
+      "React Router",
+      "React",
+      "Supabase",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "category": "FULLSTACK"
+  },
+  {
+    "title": "Portafolio",
+    "description": "Portafolio Full Stack con frontend moderno conectado a una API REST propia en Java y Spring Boot, base de datos PostgreSQL, contenedores Docker y pipelines de CI/CD para el despliegue automatizado. Incluye panel de administración para gestionar los proyectos.",
+    "imageUrl": "https://res.cloudinary.com/ds8asomir/image/upload/v1786999304/khdbxbftafgm7uywclnm.jpg",
+    "liveUrl": "https://portafolio.bryanzavala.com/es",
+    "githubUrl": "https://github.com/BryanDZV/Portafolio",
+    "techStack": [
+      "Next.js",
+      "React",
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions (CI/CD)",
+      "Render",
+      "Tailwind CSS",
+      "Vercel",
+      "Aiven"
+    ],
+    "category": "FULLSTACK"
+  }
+]
