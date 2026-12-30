@@ -163,6 +163,10 @@ cp .env.example .env
 Luego abre `.env` y rellena tus valores reales. Este archivo esta en `.gitignore`, asi que jamas se sube a GitHub.
 
 ```
+CLOUDINARY_CLOUD_NAME=tu_cloud_name
+CLOUDINARY_API_KEY=tu_api_key
+CLOUDINARY_API_SECRET=tu_api_secret
+JWT_SECRET=una_clave_larga_y_aleatoria_de_32_caracteres_o_mas
 DB_URL=jdbc:postgresql://localhost:5432/portafolio_db
 DB_USER=postgres
 DB_PASSWORD=tu_contraseña

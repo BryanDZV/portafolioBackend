@@ -36,6 +36,7 @@ public class ProjectRequest {
 
     // Para la Categoria, usamos un String que luego convertiremos a ProjectCategory en el servicio
     @Schema(description = "Categoría del proyecto", example = "WEB")
+    @NotBlank(message = "La categoría es obligatoria")
     private String category;
 
 }
