@@ -130,77 +130,127 @@ Ahi ves cada endpoint, el cuerpo esperado de la peticion, las posibles respuesta
 
 ## Como ejecutarlo localmente
 
+La base de datos corre en Docker y el backend se arranca desde el editor. No hace falta instalar PostgreSQL: las tablas las crea Flyway y los proyectos de ejemplo los mete el seeder.
+
 ### Lo que necesitas
 
+- Git
+- Docker Desktop, abierto
 - Java 21 (recomendado Eclipse Temurin)
-- PostgreSQL corriendo en localhost:5432
-- Una cuenta de Cloudinary (la capa gratuita funciona)
-- Maven (o usa el wrapper `mvnw` incluido)
+- Un editor, por ejemplo IntelliJ IDEA
+- Una cuenta de Cloudinary, solo si vas a subir imagenes (la capa gratuita funciona)
 
-### Pasos
+Maven no hace falta: el proyecto incluye el wrapper `mvnw`.
+
+### Preparar un PC nuevo (solo la primera vez)
 
 1. **Clona el repositorio**
 
 ```bash
-git clone <url-de-tu-repo>
+git clone https://github.com/BryanDZV/portafolioBackend.git
 cd portafolioBackend
 ```
 
-2. **Crea la base de datos**
-
-```sql
-CREATE DATABASE portafolio_db;
-```
-
-3. **Configura las variables de entorno**
-
-La aplicacion lee las credenciales desde variables de entorno (nunca estan hardcodeadas en el codigo). En local, lo mas comodo es usar un archivo `.env`:
+2. **Crea el archivo `.env`**
 
 ```bash
 cp .env.example .env
 ```
 
-Luego abre `.env` y rellena tus valores reales. Este archivo esta en `.gitignore`, asi que jamas se sube a GitHub.
+Este archivo esta en `.gitignore`, asi que no viaja con el clone y hay que crearlo en cada PC. Solo hay que rellenar estos valores:
 
-```
-CLOUDINARY_CLOUD_NAME=tu_cloud_name
-CLOUDINARY_API_KEY=tu_api_key
-CLOUDINARY_API_SECRET=tu_api_secret
-JWT_SECRET=una_clave_larga_y_aleatoria_de_32_caracteres_o_mas
-DB_URL=jdbc:postgresql://localhost:5432/portafolio_db
-DB_USER=postgres
-DB_PASSWORD=tu_contraseña
-JWT_SECRET=tu_clave_secreta_de_256_bits
-JWT_EXPIRATION=86400000
-CLOUDINARY_CLOUD_NAME=tu_cloud_name
-CLOUDINARY_API_KEY=tu_api_key
-CLOUDINARY_API_SECRET=tu_api_secret
-```
+| Variable | Que poner en local |
+|---|---|
+| `DB_PASSWORD` | Una contrasena inventada, por ejemplo `root`. No es la de produccion. |
+| `JWT_SECRET` | Una clave aleatoria de 32 caracteres o mas. En Git Bash: `openssl rand -hex 32` |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Los de tu cuenta. Para arrancar sin subir imagenes valen los de ejemplo. |
+
+El resto se deja como viene. Escribe los valores sin comillas y sin espacios alrededor del `=`.
 
 > **Nota:** `JWT_SECRET` debe tener al menos 32 caracteres (256 bits) porque el token se firma con HS256. Si olvidas crearlo, la aplicacion falla al arrancar con un mensaje indicando la variable que falta. Eso es intencional (fail-fast): es mejor detenerse que arrancar con una clave debil.
 
-4. **Ejecuta la aplicacion**
+3. **Levanta la base de datos**
 
 ```bash
-./mvnw spring-boot:run
+docker compose up -d
+docker compose ps
 ```
 
-O compila y ejecuta el JAR:
+Espera a que el contenedor `portafolio-postgres` aparezca como `healthy`.
+
+4. **Activa el perfil `dev` en IntelliJ**
+
+En **Edit Configurations > PortafolioBackendApplication > Active profiles**, escribe `dev` y guarda.
+
+Hay que hacerlo aqui porque Spring lee el `.env` cuando ya ha empezado a arrancar: las contrasenas y claves si las coge, pero `SPRING_PROFILES_ACTIVE` escrito en ese archivo no activa el perfil.
+
+El perfil `dev` crea los proyectos de ejemplo (`src/main/resources/seed/projects.json`) y un administrador de pruebas (`DevDataSeeder`). Nunca se usa en produccion.
+
+5. **Arranca el backend** con el boton verde de IntelliJ. En la consola debe aparecer:
+
+```
+The following 1 profile is active: "dev"
+Started PortafolioBackendApplication
+```
+
+6. **Prueba que funcione**
+
+- `http://localhost:8080/api/health` debe mostrar `"Backend activo y funcionando"`
+- `http://localhost:8080/api/projects` debe devolver los proyectos de ejemplo
+
+### El dia a dia
+
+```bash
+git pull
+docker compose up -d
+```
+
+Despues, boton verde en IntelliJ. Al terminar, `docker compose down` apaga la base de datos sin borrar los datos.
+
+### Arrancar desde la terminal, sin IntelliJ
+
+```bash
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+En PowerShell es `.\mvnw` en lugar de `./mvnw`.
+
+O compila y ejecuta el JAR (en Git Bash, Mac o Linux):
 
 ```bash
 ./mvnw clean package -DskipTests
-java -jar target/*.jar
+java -jar target/*.jar --spring.profiles.active=dev
 ```
 
-5. **Prueba que funcione**
+### Que viaja con el clone y que no
 
-Abre un navegador o Postman y ve a:
+| Viaja en GitHub | No viaja |
+|---|---|
+| El codigo | El archivo `.env` |
+| `docker-compose.yml` (crea la base de datos) | Los datos creados desde el panel en local |
+| Las migraciones de Flyway (crean las tablas) | La configuracion de IntelliJ |
+| `seed/projects.json` (proyectos de ejemplo) | |
 
+Para tener un proyecto de ejemplo en todos los PC, hay que anadirlo a `projects.json`. El seeder solo actua si la tabla de proyectos esta vacia.
+
+### Si algo falla
+
+| Que pasa | Que hacer |
+|---|---|
+| `/api/projects` devuelve `[]` | Mira la consola. Si pone `No active profile set`, falta el perfil `dev` (paso 4). |
+| `password authentication failed` | PostgreSQL guarda la contrasena la primera vez que se crea. Si la cambiaste despues en el `.env`, reinicia la base de datos con el comando de abajo. |
+| El puerto `5432` esta ocupado | Hay otro PostgreSQL funcionando en el PC. Paralo y repite el paso 3. |
+| `Could not resolve placeholder` | Falta en el `.env` la variable que indica el mensaje. |
+| No conecta con Docker | Docker Desktop no esta abierto. |
+
+Para borrar la base de datos local y empezar de cero:
+
+```bash
+docker compose down -v
+docker compose up -d
 ```
-http://localhost:8080/api/health
-```
 
-Debes ver: `"Backend activo y funcionando"`
+> **Cuidado:** `-v` borra todos los datos locales. No afecta a produccion.
 
 ## Despliegue y CI/CD
 
@@ -272,3 +322,4 @@ Los errores del servidor se registran internamente con la traza completa. El cli
 - Rotacion de token de refresco para que los usuarios sigan conectados mas tiempo sin volver a meter credenciales.
 - Paginacion en el endpoint de proyectos por si el portafolio crece a decenas de entradas.
 - Una tarea programada para limpiar los cubos de rate limiting expirados y que la memoria no crezca para siempre.
+ 
